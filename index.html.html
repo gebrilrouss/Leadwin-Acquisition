@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LeadWin — L'agence que vous méritez si vous êtes prêt.</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir:  #060606;
+      --rouge: #FF1A1A;
+      --blanc: #F5F5F5;
+      --dim:   #888;
+      --gris:  #111;
+      --g2:    #181818;
+      --bd:    rgba(245,245,245,.06);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--noir);color:var(--blanc);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none}
+
+    /* ── CURSOR ── */
+    #cd{width:7px;height:7px;background:var(--rouge);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+    #cr{width:36px;height:36px;border:1px solid rgba(255,26,26,.4);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .22s,height .22s,border-color .22s}
+
+    /* ── TYPOGRAPHY ── */
+    .fd{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em}
+    .fm{font-family:'Space Mono',monospace}
+
+    /* ── NOISE ── */
+    body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.6}
+    section,nav,footer,div.strip{position:relative;z-index:2}
+
+    /* ── KEYFRAMES ── */
+    @keyframes up    {from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes lx    {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    @keyframes dot   {0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.7)}}
+    @keyframes mq    {from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes shim  {0%{background-position:-200% center}100%{background-position:200% center}}
+    @keyframes pulse {0%,100%{box-shadow:0 0 0 0 rgba(255,26,26,0)}50%{box-shadow:0 0 0 10px rgba(255,26,26,.08)}}
+    @keyframes bob   {0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+    @keyframes scanline{0%{top:-8%}100%{top:108%}}
+    @keyframes blink {0%,100%{opacity:1}50%{opacity:0}}
+    @keyframes typeIn{from{width:0}to{width:100%}}
+
+    .fu{animation:up .85s cubic-bezier(.22,1,.36,1) both}
+    .d1{animation-delay:.04s}.d2{animation-delay:.16s}.d3{animation-delay:.30s}.d4{animation-delay:.48s}.d5{animation-delay:.66s}.d6{animation-delay:.84s}
+
+    .rev{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+    .rev.on{opacity:1;transform:translateY(0)}
+    .rl{transition-delay:.05s}.rm{transition-delay:.15s}.rr{transition-delay:.25s}
+
+    /* ── NAV ── */
+    nav{backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px);background:rgba(6,6,6,.88);border-bottom:1px solid rgba(255,255,255,.04);transition:transform .4s ease}
+
+    /* ── BUTTONS ── */
+    .btn{display:inline-flex;align-items:center;gap:11px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;cursor:none;border:none;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+    .br{background:var(--rouge);color:#fff;padding:20px 46px;font-size:.86rem}
+    .br::before{content:'';position:absolute;top:0;left:-120%;width:100%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.16),transparent);transition:left .5s}
+    .br:hover::before{left:120%}
+    .br:hover{transform:translateY(-3px);box-shadow:0 22px 55px rgba(255,26,26,.42)}
+    .br .a{transition:transform .3s}
+    .br:hover .a{transform:translateX(6px)}
+    .br.hero-btn{animation:pulse 3s infinite 1.8s;padding:22px 54px;font-size:.92rem}
+
+    .bg{background:transparent;color:var(--blanc);padding:19px 45px;font-size:.86rem;border:1px solid rgba(245,245,245,.16)}
+    .bg:hover{border-color:var(--rouge);color:var(--rouge);transform:translateY(-3px)}
+
+    /* ── MARQUEE ── */
+    .mq{animation:mq 20s linear infinite;white-space:nowrap;display:inline-block}
+
+    /* ── LABELS ── */
+    .lbl{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.22em;color:var(--rouge);text-transform:uppercase}
+    .live{display:inline-block;width:7px;height:7px;background:#22c55e;border-radius:50%;animation:dot 2s infinite}
+
+    /* ── UNDERLINE ── */
+    .ul-r{display:inline-block;position:relative}
+    .ul-r::after{content:'';position:absolute;bottom:-4px;left:0;width:100%;height:3px;background:var(--rouge);transform:scaleX(0);transform-origin:left;animation:lx 1s cubic-bezier(.22,1,.36,1) .85s both}
+
+    /* ── SHIMMER ── */
+    .shim{background:linear-gradient(90deg,#fff 38%,var(--rouge) 50%,#fff 62%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shim 3.5s linear infinite}
+
+    /* ── SCANLINE ── */
+    .scanline-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .scanline-wrap::after{content:'';position:absolute;left:0;width:100%;height:8%;background:linear-gradient(transparent,rgba(255,26,26,.03),transparent);animation:scanline 6s linear infinite;pointer-events:none}
+
+    /* ── CARDS ── */
+    .card{background:var(--gris);border:1px solid var(--bd);position:relative;overflow:hidden;transition:transform .4s,border-color .4s,box-shadow .4s}
+    .card::before{content:'';position:absolute;left:0;top:0;width:3px;height:0;background:var(--rouge);transition:height .4s}
+    .card:hover{transform:translateY(-5px);border-color:rgba(255,26,26,.22);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+    .card:hover::before{height:100%}
+
+    /* ── PROC ── */
+    .proc{background:var(--gris);border:1px solid var(--bd);padding:26px 30px;display:flex;align-items:flex-start;gap:18px;transition:background .3s,border-color .3s,transform .3s}
+    .proc:hover{background:var(--g2);border-color:rgba(255,26,26,.16);transform:translateX(4px)}
+    .pn{width:42px;height:42px;flex-shrink:0;border:1px solid rgba(255,26,26,.22);background:rgba(255,26,26,.06);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:.7rem;color:var(--rouge)}
+
+    /* ── OFFER ── */
+    .off{background:var(--gris);border:1px solid var(--bd);padding:42px 34px;transition:transform .4s,border-color .4s,box-shadow .4s;position:relative;overflow:hidden}
+    .off:hover{transform:translateY(-7px);border-color:rgba(255,26,26,.28);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+    .off.hot{background:var(--rouge);border-color:var(--rouge)}
+    .off.hot:hover{box-shadow:0 30px 70px rgba(255,26,26,.32)}
+
+    /* ── MISC ── */
+    .chk{display:flex;align-items:center;gap:9px}
+    .hr{border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(245,245,245,.08),transparent)}
+    .ci{border-left:2px solid rgba(255,26,26,.28);padding-left:18px;transition:border-color .3s}
+    .ci:hover{border-color:var(--rouge)}
+    .bob{animation:bob 2.2s infinite}
+    .mv{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,8vw,7rem);color:var(--rouge);line-height:1}
+
+    /* ── EXCLUSIVITY BAND ── */
+    .excl-band{background:var(--rouge);padding:18px 0;text-align:center;position:relative;overflow:hidden}
+    .excl-band::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.15),transparent,rgba(0,0,0,.15));pointer-events:none}
+
+    /* ── TENSION BAR ── */
+    .tension{background:#0D0D0D;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:20px 0}
+
+    /* ── HERO QUESTION ── */
+    .hero-q{font-family:'Space Mono',monospace;font-size:clamp(.75rem,1.5vw,.9rem);letter-spacing:.08em;color:rgba(245,245,245,.45);line-height:1.8}
+
+    @media(max-width:768px){body{cursor:auto}#cd,#cr{display:none}.br.hero-btn{padding:20px 32px;font-size:.84rem}}
+  </style>
+</head>
+<body>
+
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 px-6 py-4">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
+    <span class="fd text-2xl tracking-widest">LEAD<span style="color:var(--rouge)">WIN</span></span>
+    <div class="hidden md:flex items-center gap-10">
+      <a href="#filter" class="fm" style="font-size:.68rem;letter-spacing:.14em;color:var(--dim);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--blanc)'" onmouseout="this.style.color='var(--dim)'">CRITÈRES</a>
+      <a href="#methode" class="fm" style="font-size:.68rem;letter-spacing:.14em;color:var(--dim);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--blanc)'" onmouseout="this.style.color='var(--dim)'">MÉTHODE</a>
+      <a href="#offres" class="fm" style="font-size:.68rem;letter-spacing:.14em;color:var(--dim);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--blanc)'" onmouseout="this.style.color='var(--dim)'">OFFRES</a>
+    </div>
+    <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="btn br" style="padding:12px 24px;font-size:.72rem;">Candidater <span class="a">→</span></a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section style="min-height:100vh;background:var(--noir);display:flex;align-items:center;padding-top:80px;overflow:hidden">
+  <div class="scanline-wrap"></div>
+  <!-- grid -->
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(245,245,245,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(245,245,245,.018) 1px,transparent 1px);background-size:68px 68px;pointer-events:none"></div>
+  <!-- red glow -->
+  <div style="position:absolute;bottom:-80px;right:-60px;width:750px;height:750px;background:radial-gradient(circle,rgba(255,26,26,.11) 0%,transparent 62%);pointer-events:none"></div>
+  <!-- diagonal -->
+  <div style="position:absolute;top:0;right:0;width:50%;height:100%;background:linear-gradient(135deg,transparent 46%,rgba(255,26,26,.028) 46%);pointer-events:none"></div>
+
+  <div class="max-w-6xl mx-auto px-6 py-28 w-full">
+    <div style="max-width:860px">
+
+      <!-- Tension question -->
+      <div class="fu d1">
+        <p class="hero-q" style="max-width:580px;margin-bottom:32px;padding:20px 24px;border-left:2px solid var(--rouge);background:rgba(255,26,26,.04)">
+          Vous avez un bon service. Un vrai savoir-faire. Et pourtant votre agenda reste vide.<br>
+          <strong style="color:var(--blanc);font-weight:600">Ce n'est pas un problème de qualité. C'est un problème de volume.</strong>
+        </p>
+      </div>
+
+      <!-- Status -->
+      <div class="fu d2 flex items-center gap-3 mb-8">
+        <span class="live"></span>
+        <span class="fm" style="font-size:.65rem;letter-spacing:.2em;color:var(--dim)">3 PLACES DISPONIBLES CE MOIS — ACCÈS SUR SÉLECTION</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="fd fu d3" style="font-size:clamp(3.6rem,10vw,9.5rem);line-height:.9;color:var(--blanc);margin-bottom:.2em">
+        ON NE<br>
+        PROSPECTE PAS<br>
+        POUR TOUT<br>
+        <span style="color:var(--rouge);position:relative">LE MONDE.<span style="position:absolute;bottom:5px;left:0;width:100%;height:3px;background:rgba(255,26,26,.25)"></span></span>
+      </h1>
+
+      <!-- Hook -->
+      <p class="fu d4" style="font-size:clamp(1rem,2vw,1.25rem);color:rgba(245,245,245,.45);font-weight:300;max-width:520px;line-height:1.7;margin-top:24px">
+        Pour les rares cabinets et agences qui refusent de stagner.<br>
+        <strong style="color:var(--blanc);font-weight:600">15 à 20 RDV qualifiés par mois. Sans vous en occuper.</strong>
+      </p>
+
+      <!-- CTA -->
+      <div class="fu d5 flex flex-wrap items-center gap-4 mt-12">
+        <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="btn br hero-btn">
+          Vérifier mon éligibilité <span class="a">→</span>
+        </a>
+        <a href="#preuve" class="btn bg">Voir les résultats</a>
+      </div>
+
+      <!-- Sub-trust -->
+      <div class="fu d6 flex flex-wrap gap-6 mt-8">
+        <span class="fm" style="font-size:.62rem;letter-spacing:.14em;color:rgba(245,245,245,.2)">✓ SÉLECTION STRICTE</span>
+        <span class="fm" style="font-size:.62rem;letter-spacing:.14em;color:rgba(245,245,245,.2)">✓ 1 SECTEUR PAR ZONE</span>
+        <span class="fm" style="font-size:.62rem;letter-spacing:.14em;color:rgba(245,245,245,.2)">✓ RÉSULTATS SOUS 30J</span>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="fu d6 flex flex-wrap gap-0 mt-20" style="border-top:1px solid var(--bd)">
+        <div style="padding:26px 44px 0 0;border-right:1px solid var(--bd)">
+          <div class="fd" style="font-size:2.8rem;color:var(--rouge)">40–60</div>
+          <div class="fm" style="font-size:.62rem;letter-spacing:.16em;color:rgba(245,245,245,.26);margin-top:5px">APPELS / JOUR</div>
+        </div>
+        <div style="padding:26px 44px 0;border-right:1px solid var(--bd)">
+          <div class="fd" style="font-size:2.8rem;color:var(--rouge)">1–3</div>
+          <div class="fm" style="font-size:.62rem;letter-spacing:.16em;color:rgba(245,245,245,.26);margin-top:5px">RDV / JOUR</div>
+        </div>
+        <div style="padding:26px 44px 0">
+          <div class="fd" style="font-size:2.8rem;color:var(--rouge)">2–4</div>
+          <div class="fm" style="font-size:.62rem;letter-spacing:.16em;color:rgba(245,245,245,.26);margin-top:5px">CLIENTS / MOIS</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bob" style="position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.18">
+    <span class="fm" style="font-size:.58rem;letter-spacing:.18em">SCROLL</span>
+    <div style="width:1px;height:38px;background:linear-gradient(var(--blanc),transparent)"></div>
+  </div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="strip" style="background:var(--rouge);padding:13px 0;overflow:hidden">
+  <div class="mq fm" style="font-size:.7rem;letter-spacing:.18em;color:rgba(255,255,255,.82)">
+    &nbsp;&nbsp;&nbsp;ACCÈS SUR SÉLECTION&nbsp;&nbsp;·&nbsp;&nbsp;3 PLACES / MOIS&nbsp;&nbsp;·&nbsp;&nbsp;COLD CALLING&nbsp;&nbsp;·&nbsp;&nbsp;LINKEDIN OUTREACH&nbsp;&nbsp;·&nbsp;&nbsp;COLD EMAIL&nbsp;&nbsp;·&nbsp;&nbsp;RDV QUALIFIÉS&nbsp;&nbsp;·&nbsp;&nbsp;1 SECTEUR PAR ZONE&nbsp;&nbsp;·&nbsp;&nbsp;RÉSULTATS GARANTIS&nbsp;&nbsp;·&nbsp;&nbsp;ACCÈS SUR SÉLECTION&nbsp;&nbsp;·&nbsp;&nbsp;3 PLACES / MOIS&nbsp;&nbsp;·&nbsp;&nbsp;COLD CALLING&nbsp;&nbsp;·&nbsp;&nbsp;LINKEDIN OUTREACH&nbsp;&nbsp;·&nbsp;&nbsp;COLD EMAIL&nbsp;&nbsp;·&nbsp;&nbsp;RDV QUALIFIÉS&nbsp;&nbsp;·&nbsp;&nbsp;1 SECTEUR PAR ZONE&nbsp;&nbsp;·&nbsp;&nbsp;RÉSULTATS GARANTIS&nbsp;&nbsp;·&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- ══════════ FILTER / ÉLIGIBILITÉ ══════════ -->
+<section id="filter" style="padding:130px 0;background:#050505">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="rev mb-16">
+      <span class="lbl">00 — Pas pour tout le monde</span>
+      <h2 class="fd mt-5" style="font-size:clamp(2.6rem,6.5vw,5rem);line-height:.95;color:var(--blanc)">
+        ÊTES-VOUS<br><span style="color:var(--rouge)">ÉLIGIBLE ?</span>
+      </h2>
+      <p style="margin-top:18px;color:rgba(245,245,245,.38);max-width:500px;line-height:1.7;font-size:.93rem">
+        LeadWin n'accepte pas tous les clients. On travaille avec des structures qui ont <strong style="color:rgba(245,245,245,.7)">déjà un bon produit</strong> — et qui ont juste besoin d'un pipeline à la hauteur.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-px" style="background:rgba(245,245,245,.04);margin-bottom:2px">
+
+      <!-- On travaille avec -->
+      <div style="background:var(--gris);padding:44px 40px">
+        <div class="lbl mb-6" style="color:#22c55e">✓ On travaille avec vous si…</div>
+        <ul style="display:flex;flex-direction:column;gap:16px">
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:.9rem;margin-top:2px;flex-shrink:0">✓</span>
+            <span style="color:rgba(245,245,245,.72);font-size:.93rem;line-height:1.6">Vous êtes cabinet de conseil, agence ou prestataire B2B avec une offre claire.</span>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:.9rem;margin-top:2px;flex-shrink:0">✓</span>
+            <span style="color:rgba(245,245,245,.72);font-size:.93rem;line-height:1.6">Votre panier moyen dépasse 5 000€ par client.</span>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:.9rem;margin-top:2px;flex-shrink:0">✓</span>
+            <span style="color:rgba(245,245,245,.72);font-size:.93rem;line-height:1.6">Vous avez la capacité de signer 2 à 4 clients supplémentaires ce mois.</span>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:#22c55e;font-size:.9rem;margin-top:2px;flex-shrink:0">✓</span>
+            <span style="color:rgba(245,245,245,.72);font-size:.93rem;line-height:1.6">Vous cherchez un système durable, pas un coup de chance.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- On ne travaille pas avec -->
+      <div style="background:var(--gris);padding:44px 40px">
+        <div class="lbl mb-6" style="color:rgba(255,26,26,.6)">✕ On ne travaille pas avec vous si…</div>
+        <ul style="display:flex;flex-direction:column;gap:16px">
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:rgba(255,26,26,.5);font-size:.9rem;margin-top:2px;flex-shrink:0">✕</span>
+            <span style="color:rgba(245,245,245,.35);font-size:.93rem;line-height:1.6">Votre offre n'est pas encore validée ou votre marché pas défini.</span>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:rgba(255,26,26,.5);font-size:.9rem;margin-top:2px;flex-shrink:0">✕</span>
+            <span style="color:rgba(245,245,245,.35);font-size:.93rem;line-height:1.6">Vous cherchez des leads B2C ou du volume bas de gamme.</span>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:rgba(255,26,26,.5);font-size:.9rem;margin-top:2px;flex-shrink:0">✕</span>
+            <span style="color:rgba(245,245,245,.35);font-size:.93rem;line-height:1.6">Vous voulez déléguer mais pas investir.</span>
+          </li>
+          <li style="display:flex;gap:14px;align-items:flex-start">
+            <span style="color:rgba(255,26,26,.5);font-size:.9rem;margin-top:2px;flex-shrink:0">✕</span>
+            <span style="color:rgba(245,245,245,.35);font-size:.93rem;line-height:1.6">Vous n'êtes pas décideur ou vous attendez une validation externe.</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Exclusivity note -->
+    <div class="rev mt-8" style="background:rgba(255,26,26,.06);border:1px solid rgba(255,26,26,.15);padding:24px 32px;display:flex;align-items:center;gap:16px">
+      <div style="width:4px;height:100%;background:var(--rouge);position:absolute;left:0;top:0;min-height:72px;border-radius:0"></div>
+      <div style="padding-left:8px">
+        <div class="fm" style="font-size:.65rem;letter-spacing:.18em;color:var(--rouge);margin-bottom:6px">POLITIQUE D'EXCLUSIVITÉ</div>
+        <p style="font-size:.92rem;color:rgba(245,245,245,.6);line-height:1.65">Nous n'acceptons qu'<strong style="color:var(--blanc)">un seul client par secteur et par zone géographique</strong>. Vos concurrents ne pourront pas accéder au même système.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="hr"/>
+
+<!-- ══════════ PROBLÈME ══════════ -->
+<section id="probleme" style="padding:130px 0;background:var(--noir)">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="rev mb-20">
+      <span class="lbl">01 — Le vrai problème</span>
+      <h2 class="fd mt-5" style="font-size:clamp(2.6rem,6.5vw,5rem);line-height:.95;color:var(--blanc)">
+        CE N'EST PAS<br>VOTRE FAUTE.<br>
+        <span style="color:var(--rouge)">MAIS C'EST<br>VOTRE PROBLÈME.</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-px" style="background:rgba(245,245,245,.04)">
+
+      <div class="card rev rl" style="padding:40px">
+        <div style="position:absolute;top:20px;right:20px;font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(255,26,26,.055);line-height:1;user-select:none">01</div>
+        <div class="lbl mb-5">Instabilité</div>
+        <h3 class="fd mb-4" style="font-size:2rem;color:var(--blanc);line-height:1.05">Pipeline<br>en montagnes russes</h3>
+        <p style="color:rgba(245,245,245,.38);line-height:1.75;font-size:.87rem">Un mois plein. Deux mois à zéro. Vous ne savez pas combien de clients arrivent le mois prochain. Impossible de scaler.</p>
+      </div>
+
+      <div class="card rev rm" style="padding:40px">
+        <div style="position:absolute;top:20px;right:20px;font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(255,26,26,.055);line-height:1;user-select:none">02</div>
+        <div class="lbl mb-5">Temps</div>
+        <h3 class="fd mb-4" style="font-size:2rem;color:var(--blanc);line-height:1.05">Vous exécutez.<br>Personne ne prospecte.</h3>
+        <p style="color:rgba(245,245,245,.38);line-height:1.75;font-size:.87rem">Entre le delivery et le management, la prospection attend. Elle attend toujours. Et quand le carnet est vide, il est trop tard.</p>
+      </div>
+
+      <div class="card rev rr" style="padding:40px">
+        <div style="position:absolute;top:20px;right:20px;font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(255,26,26,.055);line-height:1;user-select:none">03</div>
+        <div class="lbl mb-5">Croissance</div>
+        <h3 class="fd mb-4" style="font-size:2rem;color:var(--blanc);line-height:1.05">Vos concurrents<br>ont un système.</h3>
+        <p style="color:rgba(245,245,245,.38);line-height:1.75;font-size:.87rem">Pendant que vous gérez l'urgence, eux tournent en automatique. Chaque jour sans système, c'est du terrain perdu.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<hr class="hr"/>
+
+<!-- ══════════ MÉTHODE ══════════ -->
+<section id="methode" style="padding:130px 0;background:#050505">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-24 items-start">
+
+      <div class="rev">
+        <span class="lbl">02 — La méthode</span>
+        <h2 class="fd mt-5 mb-8" style="font-size:clamp(2.6rem,5.5vw,4.8rem);line-height:.95;color:var(--blanc)">
+          UN SYSTÈME.<br>PAS UNE<br><span style="color:var(--rouge)">CHANCE.</span>
+        </h2>
+        <p style="color:rgba(245,245,245,.4);line-height:1.8;font-size:.93rem;margin-bottom:14px">
+          On déploie une machine d'acquisition multicanal sur mesure — <strong style="color:rgba(245,245,245,.75)">cold calling, LinkedIn, cold email</strong> — en simultané, chaque jour ouvré.
+        </p>
+        <p style="color:rgba(245,245,245,.4);line-height:1.8;font-size:.93rem;margin-bottom:40px">
+          Vous closez. On génère. Simple.
+        </p>
+        <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="btn br">Lancer mon acquisition <span class="a">→</span></a>
+      </div>
+
+      <div class="rev" style="display:flex;flex-direction:column;gap:1px;background:rgba(245,245,245,.04)">
+        <div class="proc">
+          <div class="pn">01</div>
+          <div><div style="font-weight:600;font-size:.93rem;margin-bottom:4px">Ciblage ICP précis</div><div style="font-size:.83rem;color:rgba(245,245,245,.34);line-height:1.65">Secteur, taille, signal d'achat. On cible les décideurs qui ont un problème que vous résolvez.</div></div>
+        </div>
+        <div class="proc">
+          <div class="pn">02</div>
+          <div><div style="font-weight:600;font-size:.93rem;margin-bottom:4px">Activation 3 canaux</div><div style="font-size:.83rem;color:rgba(245,245,245,.34);line-height:1.65">Cold call + LinkedIn + email en simultané. Même cible, 3 points de contact.</div></div>
+        </div>
+        <div class="proc">
+          <div class="pn">03</div>
+          <div><div style="font-weight:600;font-size:.93rem;margin-bottom:4px">Qualification & booking</div><div style="font-size:.83rem;color:rgba(245,245,245,.34);line-height:1.65">On filtre, on qualifie, on pose le RDV. Vous vous présentez. C'est tout.</div></div>
+        </div>
+        <div class="proc">
+          <div class="pn">04</div>
+          <div><div style="font-weight:600;font-size:.93rem;margin-bottom:4px">Reporting & optimisation</div><div style="font-size:.83rem;color:rgba(245,245,245,.34);line-height:1.65">Données hebdo en temps réel. On ajuste. On ne s'arrête pas.</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="hr"/>
+
+<!-- ══════════ PREUVE ══════════ -->
+<section id="preuve" style="padding:130px 0;background:var(--noir)">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="rev text-center mb-24">
+      <span class="lbl">03 — Les chiffres</span>
+      <h2 class="fd mt-5" style="font-size:clamp(2.6rem,6.5vw,5rem);line-height:.95;color:var(--blanc)">
+        LES RÉSULTATS<br><span style="color:var(--rouge)">PARLENT.</span>
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-px" style="background:rgba(245,245,245,.05)">
+      <div class="rev rl" style="background:var(--gris);padding:48px 40px">
+        <div class="lbl mb-4">Volume</div>
+        <div class="mv">40–60</div>
+        <div class="fm mt-3 mb-5" style="font-size:.65rem;letter-spacing:.17em;color:rgba(245,245,245,.26)">APPELS HUMAINS / JOUR</div>
+        <div style="width:36px;height:2px;background:var(--rouge);margin-bottom:18px"></div>
+        <p style="color:rgba(245,245,245,.36);font-size:.86rem;line-height:1.7">Des humains. Pas des bots. Chaque appel est contextualisé, personnalisé, ciblé.</p>
+      </div>
+      <div class="rev rm" style="background:var(--gris);padding:48px 40px">
+        <div class="lbl mb-4">Conversion</div>
+        <div class="mv">1–3</div>
+        <div class="fm mt-3 mb-5" style="font-size:.65rem;letter-spacing:.17em;color:rgba(245,245,245,.26)">RDV QUALIFIÉS / JOUR</div>
+        <div style="width:36px;height:2px;background:var(--rouge);margin-bottom:18px"></div>
+        <p style="color:rgba(245,245,245,.36);font-size:.86rem;line-height:1.7">Intérêt confirmé. Budget validé. Décideur présent. Pas un curieux.</p>
+      </div>
+      <div class="rev rr" style="background:var(--gris);padding:48px 40px">
+        <div class="lbl mb-4">Impact</div>
+        <div class="mv">2–4</div>
+        <div class="fm mt-3 mb-5" style="font-size:.65rem;letter-spacing:.17em;color:rgba(245,245,245,.26)">NOUVEAUX CLIENTS / MOIS</div>
+        <div style="width:36px;height:2px;background:var(--rouge);margin-bottom:18px"></div>
+        <p style="color:rgba(245,245,245,.36);font-size:.86rem;line-height:1.7">Croissance prévisible. Vous savez ce qui arrive le mois prochain.</p>
+      </div>
+    </div>
+
+    <!-- Cred strip -->
+    <div class="rev mt-20 grid md:grid-cols-4 gap-10">
+      <div class="ci">
+        <div class="fd" style="font-size:2.5rem;color:var(--blanc)">+200</div>
+        <div class="fm mt-2" style="font-size:.62rem;letter-spacing:.13em;color:rgba(245,245,245,.26)">CLIENTS ACCOMPAGNÉS</div>
+      </div>
+      <div class="ci">
+        <div class="fd" style="font-size:2.5rem;color:var(--blanc)">92%</div>
+        <div class="fm mt-2" style="font-size:.62rem;letter-spacing:.13em;color:rgba(245,245,245,.26)">TAUX DE SATISFACTION</div>
+      </div>
+      <div class="ci">
+        <div class="fd" style="font-size:2.5rem;color:var(--blanc)">30J</div>
+        <div class="fm mt-2" style="font-size:.62rem;letter-spacing:.13em;color:rgba(245,245,245,.26)">PREMIERS RDV</div>
+      </div>
+      <div class="ci">
+        <div class="fd" style="font-size:2.5rem;color:var(--blanc)">3×</div>
+        <div class="fm mt-2" style="font-size:.62rem;letter-spacing:.13em;color:rgba(245,245,245,.26)">ROI MOYEN CONSTATÉ</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ URGENCE BAND ══════════ -->
+<div class="excl-band">
+  <div class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div>
+      <div class="fm" style="font-size:.65rem;letter-spacing:.2em;color:rgba(255,255,255,.6);margin-bottom:4px">DISPONIBILITÉ EN TEMPS RÉEL</div>
+      <div class="fd" style="font-size:1.6rem;color:#fff">3 PLACES RESTANTES CE MOIS. <span style="opacity:.7">2 EN DISCUSSION.</span></div>
+    </div>
+    <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="btn" style="background:#fff;color:var(--rouge);padding:16px 32px;font-size:.82rem;font-family:'DM Sans';font-weight:700;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0">
+      Réserver ma place →
+    </a>
+  </div>
+</div>
+
+<!-- ══════════ OFFRES ══════════ -->
+<section id="offres" style="padding:130px 0;background:#050505">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="rev text-center mb-20">
+      <span class="lbl">04 — Offres</span>
+      <h2 class="fd mt-5" style="font-size:clamp(2.6rem,6.5vw,5rem);line-height:.95;color:var(--blanc)">
+        CHOISISSEZ<br><span style="color:var(--rouge)">VOTRE VITESSE.</span>
+      </h2>
+      <p style="margin-top:16px;color:rgba(245,245,245,.32);font-size:.88rem;max-width:400px;margin-left:auto;margin-right:auto">Chaque offre inclut l'exclusivité sectorielle. Un seul client par marché.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-px" style="background:rgba(245,245,245,.04)">
+
+      <div class="off rev rl">
+        <div class="lbl mb-2">Acquisition</div>
+        <div class="fd mb-1" style="font-size:2.7rem;color:var(--blanc)">STARTER</div>
+        <p style="color:rgba(245,245,245,.28);font-size:.8rem;margin-bottom:30px">Pour valider le marché et lancer la machine.</p>
+        <div style="border-top:1px solid var(--bd);padding-top:26px;margin-bottom:30px">
+          <ul style="display:flex;flex-direction:column;gap:12px">
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">Cold calling 20–30 appels/j</span></li>
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">LinkedIn outreach</span></li>
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">5–10 RDV / mois</span></li>
+            <li class="chk"><span style="color:rgba(245,245,245,.18)">—</span><span style="color:rgba(245,245,245,.18);font-size:.87rem">Cold email séquences</span></li>
+            <li class="chk"><span style="color:rgba(245,245,245,.18)">—</span><span style="color:rgba(245,245,245,.18);font-size:.87rem">Reporting avancé</span></li>
+          </ul>
+        </div>
+        <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="btn bg" style="width:100%;justify-content:center">Candidater <span class="a">→</span></a>
+      </div>
+
+      <div class="off hot rev rm">
+        <div style="position:absolute;top:0;right:0;background:rgba(0,0,0,.28);padding:5px 14px;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:rgba(255,255,255,.72)">LE + POPULAIRE</div>
+        <div class="fm mb-2" style="font-size:.65rem;letter-spacing:.17em;color:rgba(255,255,255,.48)">Performance</div>
+        <div class="fd mb-1" style="font-size:2.7rem;color:#fff">SCALE</div>
+        <p style="color:rgba(255,255,255,.5);font-size:.8rem;margin-bottom:30px">Pour une acquisition constante et prévisible.</p>
+        <div style="border-top:1px solid rgba(255,255,255,.16);padding-top:26px;margin-bottom:30px">
+          <ul style="display:flex;flex-direction:column;gap:12px">
+            <li class="chk"><span style="color:#fff">✓</span><span style="color:rgba(255,255,255,.9);font-size:.87rem">Cold calling 40–60 appels/j</span></li>
+            <li class="chk"><span style="color:#fff">✓</span><span style="color:rgba(255,255,255,.9);font-size:.87rem">LinkedIn outreach</span></li>
+            <li class="chk"><span style="color:#fff">✓</span><span style="color:rgba(255,255,255,.9);font-size:.87rem">Cold email séquences</span></li>
+            <li class="chk"><span style="color:#fff">✓</span><span style="color:rgba(255,255,255,.9);font-size:.87rem">15–20 RDV / mois</span></li>
+            <li class="chk"><span style="color:rgba(255,255,255,.45)">—</span><span style="color:rgba(255,255,255,.48);font-size:.87rem">Stratégie commerciale dédiée</span></li>
+          </ul>
+        </div>
+        <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:var(--rouge);font-family:'DM Sans';font-weight:700;font-size:.83rem;letter-spacing:.06em;text-transform:uppercase;padding:19px;text-decoration:none;transition:background .22s" onmouseover="this.style.background='rgba(240,240,240,1)'" onmouseout="this.style.background='#fff'">Choisir Scale →</a>
+      </div>
+
+      <div class="off rev rr">
+        <div class="lbl mb-2">Complet</div>
+        <div class="fd mb-1" style="font-size:2.7rem;color:var(--blanc)">FULL</div>
+        <p style="color:rgba(245,245,245,.28);font-size:.8rem;margin-bottom:30px">Pour une croissance agressive, sans plafond.</p>
+        <div style="border-top:1px solid var(--bd);padding-top:26px;margin-bottom:30px">
+          <ul style="display:flex;flex-direction:column;gap:12px">
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">Tout de Scale inclus</span></li>
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">Stratégie commerciale dédiée</span></li>
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">Script & copywriting offert</span></li>
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">Accompagnement closing</span></li>
+            <li class="chk"><span style="color:var(--rouge)">✓</span><span style="color:rgba(245,245,245,.66);font-size:.87rem">Call mensuel dédié</span></li>
+          </ul>
+        </div>
+        <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="btn bg" style="width:100%;justify-content:center">Demander Full <span class="a">→</span></a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ CTA FINAL ══════════ -->
+<section id="cta" style="padding:160px 0;background:var(--noir);position:relative;overflow:hidden">
+  <div class="scanline-wrap"></div>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(255,26,26,.085) 0%,transparent 62%);pointer-events:none"></div>
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(245,245,245,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(245,245,245,.014) 1px,transparent 1px);background-size:60px 60px;pointer-events:none"></div>
+  <div style="position:absolute;bottom:0;left:0;width:360px;height:360px;background:linear-gradient(135deg,rgba(255,26,26,.07) 0%,transparent 60%);pointer-events:none"></div>
+  <div style="position:absolute;top:0;right:0;width:260px;height:260px;background:linear-gradient(225deg,rgba(255,26,26,.05) 0%,transparent 60%);pointer-events:none"></div>
+
+  <div class="max-w-4xl mx-auto px-6 text-center rev" style="position:relative;z-index:2">
+
+    <span class="lbl">05 — Dernière chance</span>
+
+    <h2 class="fd mt-5 mb-4" style="font-size:clamp(2.8rem,8vw,7.5rem);line-height:.9;color:var(--blanc)">
+      VOTRE CONCURRENT<br>
+      REGARDE<br>
+      <span class="shim">CE SITE.</span>
+    </h2>
+
+    <p style="color:rgba(245,245,245,.36);max-width:380px;margin:24px auto 48px;line-height:1.75;font-size:.93rem">
+      Il n'y a que 3 places par mois. Par secteur. Et une seule par zone. La question n'est pas de savoir si vous avez besoin d'un système. C'est si vous voulez être le premier.
+    </p>
+
+    <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="btn br hero-btn" style="font-size:.96rem">
+      Vérifier ma disponibilité <span class="a">→</span>
+    </a>
+
+    <p style="margin-top:20px;color:rgba(245,245,245,.22);font-size:.8rem;font-style:italic">Appel de 30 min. Sans engagement. Réponse sous 24h.</p>
+
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:24px;margin-top:48px;padding-top:36px;border-top:1px solid rgba(245,245,245,.05)">
+      <div style="display:flex;align-items:center;gap:7px"><div style="width:4px;height:4px;background:var(--rouge);border-radius:50%"></div><span class="fm" style="font-size:.6rem;letter-spacing:.12em;color:rgba(245,245,245,.2)">EXCLUSIVITÉ SECTORIELLE</span></div>
+      <div style="display:flex;align-items:center;gap:7px"><div style="width:4px;height:4px;background:var(--rouge);border-radius:50%"></div><span class="fm" style="font-size:.6rem;letter-spacing:.12em;color:rgba(245,245,245,.2)">3 PLACES / MOIS MAX</span></div>
+      <div style="display:flex;align-items:center;gap:7px"><div style="width:4px;height:4px;background:var(--rouge);border-radius:50%"></div><span class="fm" style="font-size:.6rem;letter-spacing:.12em;color:rgba(245,245,245,.2)">RÉSULTATS SOUS 30J</span></div>
+      <div style="display:flex;align-items:center;gap:7px"><div style="width:4px;height:4px;background:var(--rouge);border-radius:50%"></div><span class="fm" style="font-size:.6rem;letter-spacing:.12em;color:rgba(245,245,245,.2)">100% B2B</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer style="border-top:1px solid rgba(245,245,245,.04);padding:36px 0;background:#030303">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-5">
+    <div class="fd text-xl tracking-widest">LEAD<span style="color:var(--rouge)">WIN</span></div>
+    <div class="fm" style="font-size:.6rem;letter-spacing:.12em;color:rgba(245,245,245,.14)">© 2024 LEADWIN — ACQUISITION B2B SÉLECTIVE</div>
+    <div style="display:flex;gap:22px">
+      <a href="#" class="fm" style="font-size:.6rem;letter-spacing:.11em;color:rgba(245,245,245,.18);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--rouge)'" onmouseout="this.style.color='rgba(245,245,245,.18)'">LinkedIn</a>
+      <a href="https://calendly.com/gebril/rendez-vous-leadwin" target="_blank" class="fm" style="font-size:.6rem;letter-spacing:.11em;color:rgba(245,245,245,.18);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--rouge)'" onmouseout="this.style.color='rgba(245,245,245,.18)'">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cd.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;
+});
+(function loop(){
+  rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+  cr.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cr.style.width='54px';cr.style.height='54px';cr.style.borderColor='rgba(255,26,26,.75)';});
+  el.addEventListener('mouseleave',()=>{cr.style.width='36px';cr.style.height='36px';cr.style.borderColor='rgba(255,26,26,.4)';});
+});
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+},{threshold:.07,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+/* MAGNETIC BUTTONS */
+document.querySelectorAll('.br,.bg').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const dx=(e.clientX-(r.left+r.width/2))*.18;
+    const dy=(e.clientY-(r.top+r.height/2))*.18;
+    btn.style.transform=`translateY(-3px) translate(${dx}px,${dy}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>btn.style.transform='');
+});
+
+/* NAV HIDE ON SCROLL */
+let ly=0;const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  nav.style.transform=y>ly&&y>100?'translateY(-100%)':'translateY(0)';
+  nav.style.transition='transform .38s ease';
+  ly=y;
+});
+
+/* COUNTER — credibility nums */
+const cio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    const raw=el.textContent.trim();
+    let num=parseInt(raw.replace(/\D/g,''));
+    if(isNaN(num))return;
+    const suffix=raw.replace(/[\d]/g,'');
+    const s=performance.now(),d=1600;
+    (function f(t){
+      const p=Math.min((t-s)/d,1),ease=1-Math.pow(1-p,3);
+      el.textContent=suffix.startsWith('+')?'+'+Math.round(ease*num):Math.round(ease*num)+suffix;
+      if(p<1)requestAnimationFrame(f);
+    })(performance.now());
+    cio.unobserve(el);
+  });
+},{threshold:.4});
+document.querySelectorAll('.ci .fd').forEach(el=>cio.observe(el));
+</script>
+</body>
+</html>
